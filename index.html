@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Faisal Qayyum — UI/UX Designer Portfolio</title>
+  <link rel="icon" href="11.jpg">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --bg: #0f1724;
+      --card: #0b1220;
+      --accent: #912CB9;
+      --accent-light: #a64ad1;
+      --muted: #94a3b8;
+      --text: #e6eef8;
+      --glass: rgba(255,255,255,0.04);
+      --success: #10b981;
+      --whatsapp: #25D366;
+    }
+    
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    html {
+      scroll-behavior: smooth;
+    }
+    
+    body {
+      font-family: 'Inter', system-ui, Arial, sans-serif;
+      margin: 0;
+      background: linear-gradient(180deg, #071226 0%, #0b1220 100%);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.6;
+    }
+    
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    
+    /* Header */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 24px 0;
+      position: relative;
+    }
+    
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    
+    .logo-text {
+      font-weight: 700;
+      font-size: 22px;
+      background: linear-gradient(90deg, var(--accent), #6a3fb6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    
+    .nav-links {
+      display: flex;
+      gap: 32px;
+    }
+    
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s;
+      position: relative;
+    }
+    
+    .nav-links a:hover {
+      color: var(--text);
+    }
+    
+    .nav-links a.active {
+      color: var(--accent);
+    }
+    
+    .nav-links a.active::after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: var(--accent);
+      border-radius: 2px;
+    }
+    
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--text);
+      font-size: 24px;
+      cursor: pointer;
+    }
+    
+    /* Hero Section */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 60px;
+      align-items: center;
+      padding: 80px 0;
+    }
+    
+    .hero-content h1 {
+      font-size: 3.5rem;
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 16px;
+    }
+    
+    .hero-content h1 span {
+      background: linear-gradient(90deg, var(--accent), #6a3fb6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    
+    .hero-content p {
+      font-size: 1.25rem;
+      color: var(--muted);
+      margin-bottom: 32px;
+      max-width: 600px;
+    }
+    
+    .btn-group {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 40px;
+    }
+    
+    .btn {
+      padding: 14px 28px;
+      border-radius: 8px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .btn-primary {
+      background: linear-gradient(90deg, var(--accent), #6a3fb6);
+      color: white;
+      box-shadow: 0 4px 14px rgba(145, 44, 185, 0.3);
+    }
+    
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(145, 44, 185, 0.4);
+    }
+    
+    .btn-secondary {
+      background: var(--glass);
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.08);
+      transform: translateY(-2px);
+    }
+    
+    .btn-whatsapp {
+      background: var(--whatsapp);
+      color: white;
+      box-shadow: 0 4px 14px rgba(37, 211, 102, 0.3);
+    }
+    
+    .btn-whatsapp:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
+    }
+    
+    .social-links {
+      display: flex;
+      gap: 16px;
+    }
+    
+    .social-links a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--glass);
+      color: var(--muted);
+      text-decoration: none;
+      transition: all 0.3s;
+    }
+    
+    .social-links a:hover {
+      color: var(--accent);
+      transform: translateY(-2px);
+    }
+    
+    .social-links a.whatsapp:hover {
+      color: var(--whatsapp);
+    }
+    
+    .hero-visual {
+      position: relative;
+    }
+    
+    .profile-card {
+      background: var(--card);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 10px 30px rgba(8, 12, 20, 0.6);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .profile-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(90deg, var(--accent), #6a3fb6);
+    }
+    
+    .profile-img {
+      width: 100%;
+      height: 350px;
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+    
+    .profile-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    
+    .profile-info h3 {
+      font-size: 1.5rem;
+      margin-bottom: 8px;
+    }
+    
+    .profile-info p {
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+    
+    .badge {
+      background: linear-gradient(90deg, var(--accent), #6a3fb6);
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-weight: 700;
+      color: white;
+      font-size: 0.875rem;
+      display: inline-block;
+    }
+    
+    /* Section Styles */
+    section {
+      padding: 80px 0;
+    }
+    
+    .section-header {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+    
+    .section-header h2 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+    
+    .section-header p {
+      color: var(--muted);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    
+    /* About Section */
+    .about-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+    
+    .about-text h3 {
+      font-size: 1.75rem;
+      margin-bottom: 24px;
+    }
+    
+    .about-text p {
+      margin-bottom: 24px;
+      color: var(--muted);
+    }
+    
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+    
+    .skill-item {
+      background: var(--card);
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(8, 12, 20, 0.4);
+    }
+    
+    .skill-item h4 {
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .skill-item h4 i {
+      color: var(--accent);
+    }
+    
+    /* Projects Section */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      gap: 30px;
+    }
+    
+    .project-card {
+      background: var(--card);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(8, 12, 20, 0.5);
+      transition: all 0.3s ease;
+    }
+    
+    .project-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 12px 32px rgba(8, 12, 20, 0.7);
+    }
+    
+    .project-img {
+      height: 200px;
+      overflow: hidden;
+      position: relative;
+    }
+    
+    .project-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    
+    .project-card:hover .project-img img {
+      transform: scale(1.05);
+    }
+    
+    .project-content {
+      padding: 24px;
+    }
+    
+    .project-content h3 {
+      font-size: 1.25rem;
+      margin-bottom: 12px;
+    }
+    
+    .project-content p {
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+    
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    
+    .project-tag {
+      background: var(--glass);
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+    
+    .project-links {
+      display: flex;
+      gap: 12px;
+    }
+    
+    .project-link {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.875rem;
+      transition: color 0.3s;
+    }
+    
+    .project-link:hover {
+      color: var(--accent-light);
+    }
+    
+    /* Certificates Section */
+    .certificates-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 24px;
+    }
+    
+    .certificate-card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 6px 18px rgba(8, 12, 20, 0.4);
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      transition: all 0.3s ease;
+    }
+    
+    .certificate-card:hover {
+      transform: translateY(-5px);
+    }
+    
+    .certificate-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), #6a3fb6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 1.5rem;
+    }
+    
+    .certificate-content h3 {
+      font-size: 1.125rem;
+      margin-bottom: 8px;
+    }
+    
+    .certificate-content p {
+      color: var(--muted);
+      font-size: 0.875rem;
+      margin-bottom: 12px;
+    }
+    
+    .certificate-link {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.875rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    
+    /* Contact Section */
+    .contact-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+    }
+    
+    .contact-info h3 {
+      font-size: 1.75rem;
+      margin-bottom: 24px;
+    }
+    
+    .contact-info p {
+      color: var(--muted);
+      margin-bottom: 32px;
+    }
+    
+    .contact-details {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    
+    .contact-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: var(--glass);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+    }
+    
+    .contact-icon.whatsapp {
+      color: var(--whatsapp);
+    }
+    
+    .contact-text h4 {
+      margin-bottom: 4px;
+    }
+    
+    .contact-text p {
+      color: var(--muted);
+      margin: 0;
+    }
+    
+    .whatsapp-section {
+      background: var(--card);
+      padding: 32px;
+      border-radius: 16px;
+      box-shadow: 0 8px 24px rgba(8, 12, 20, 0.5);
+      text-align: center;
+    }
+    
+    .whatsapp-section h3 {
+      font-size: 1.5rem;
+      margin-bottom: 16px;
+    }
+    
+    .whatsapp-section p {
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+    
+    /* Footer */
+    footer {
+      background: var(--card);
+      padding: 40px 0;
+      text-align: center;
+    }
+    
+    .footer-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+    }
+    
+    .footer-logo {
+      font-weight: 700;
+      font-size: 1.5rem;
+      background: linear-gradient(90deg, var(--accent), #6a3fb6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    
+    .footer-links {
+      display: flex;
+      gap: 24px;
+    }
+    
+    .footer-links a {
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    
+    .footer-links a:hover {
+      color: var(--accent);
+    }
+    
+    .copyright {
+      color: var(--muted);
+      font-size: 0.875rem;
+    }
+    
+    /* Responsive Styles */
+    @media (max-width: 1024px) {
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+      
+      .hero-content {
+        text-align: center;
+      }
+      
+      .hero-content p {
+        margin: 0 auto 32px;
+      }
+      
+      .btn-group {
+        justify-content: center;
+      }
+      
+      .about-content,
+      .contact-content {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .header {
+        padding: 16px 0;
+      }
+      
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: var(--card);
+        flex-direction: column;
+        padding: 20px;
+        box-shadow: 0 10px 20px rgba(8, 12, 20, 0.5);
+        border-radius: 0 0 12px 12px;
+        z-index: 100;
+      }
+      
+      .nav-links.active {
+        display: flex;
+      }
+      
+      .mobile-menu-btn {
+        display: block;
+      }
+      
+      .hero-content h1 {
+        font-size: 2.5rem;
+      }
+      
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .skills-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    
+    @media (max-width: 480px) {
+      .hero-content h1 {
+        font-size: 2rem;
+      }
+      
+      .btn-group {
+        flex-direction: column;
+        align-items: center;
+      }
+      
+      .btn {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="container">
+    <div class="header">
+      <div class="logo">
+        <div class="logo-text">FQ</div>
+      </div>
+      
+      <nav class="nav-links">
+        <a href="#home" class="active">Home</a>
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#certificates">Certificates</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      
+      <button class="mobile-menu-btn">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="home" class="container">
+    <div class="hero">
+      <div class="hero-content">
+        <h1>Hi, I'm <span>Faisal Qayyum</span><br>UI/UX Designer</h1>
+        <p>I create beautiful, functional, and user-centered digital experiences. Specializing in Figma, mobile app interfaces, and design systems.</p>
+        
+        <div class="btn-group">
+          <a href="#projects" class="btn btn-primary">
+            <i class="fas fa-eye"></i> View My Work
+          </a>
+          <a href="https://wa.me/923456123596" target="_blank" class="btn btn-whatsapp">
+            <i class="fab fa-whatsapp"></i> WhatsApp Me
+          </a>
+        </div>
+        
+        <div class="social-links">
+          <a href="https://www.linkedin.com/in/faisalqayyum596/" target="_blank">
+            <i class="fab fa-linkedin-in"></i>
+          </a>
+          <a href="https://github.com/faisal968" target="_blank">
+            <i class="fab fa-github"></i>
+          </a>
+          <a href="https://www.figma.com" target="_blank">
+            <i class="fab fa-figma"></i>
+          </a>
+          <a href="https://wa.me/923456123596" target="_blank" class="whatsapp">
+            <i class="fab fa-whatsapp"></i>
+          </a>
+          <a href="mailto:faisalqayyum968@gmail.com">
+            <i class="fas fa-envelope"></i>
+          </a>
+        </div>
+      </div>
+      
+      <div class="hero-visual">
+        <div class="profile-card">
+          <div class="profile-img">
+            <img src="11.jpg" alt="Faisal Qayyum">
+          </div>
+          <div class="profile-info">
+            <h3>Faisal Qayyum</h3>
+            <p>UI/UX Designer • Figma Specialist</p>
+            <div class="badge">Available for Hire</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="container">
+    <div class="section-header">
+      <h2>About Me</h2>
+      <p>Learn more about my skills, experience, and design philosophy</p>
+    </div>
+    
+    <div class="about-content">
+      <div class="about-text">
+        <h3>Creating Digital Experiences That Matter</h3>
+        <p>I am a passionate UI/UX Designer skilled in Figma. I completed the UI/UX Designing Internship at CodeAlpha (15 Oct – 15 Nov 2025), delivered multiple app UI projects and received an Offer Letter, Certificate and Letter of Recommendation (LOR).</p>
+        <p>I built the UI for my Final Year Project <strong>HoleGuard</strong> in Figma and several client-style projects during my internship. My approach combines aesthetic sensibility with user-centered design principles to create interfaces that are both beautiful and functional.</p>
+        
+        <div class="btn-group">
+          <a href="/mnt/data/UIUX_CV_Faisal_Qayyum_New.pdf" download class="btn btn-primary">
+            <i class="fas fa-download"></i> Download CV
+          </a>
+        </div>
+      </div>
+      
+      <div class="skills-grid">
+        <div class="skill-item">
+          <h4><i class="fas fa-pencil-alt"></i> UI Design</h4>
+          <p>Creating visually appealing interfaces with attention to typography, color, and layout.</p>
+        </div>
+        
+        <div class="skill-item">
+          <h4><i class="fas fa-users"></i> UX Research</h4>
+          <p>Understanding user needs through research and testing to inform design decisions.</p>
+        </div>
+        
+        <div class="skill-item">
+          <h4><i class="fab fa-figma"></i> Figma Prototyping</h4>
+          <p>Building interactive prototypes to demonstrate user flows and interactions.</p>
+        </div>
+        
+        <div class="skill-item">
+          <h4><i class="fas fa-mobile-alt"></i> Mobile Design</h4>
+          <p>Designing intuitive mobile interfaces optimized for various screen sizes.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section id="projects" class="container">
+    <div class="section-header">
+      <h2>My Projects</h2>
+      <p>A selection of my recent UI/UX design work</p>
+    </div>
+    
+    <div class="projects-grid">
+      <div class="project-card">
+        <div class="project-img">
+          <img src="HoleGuard.jpg" alt="HoleGuard Project">
+        </div>
+        <div class="project-content">
+          <h3>HoleGuard — FYP UI</h3>
+          <p>Pothole detection app UI with camera/gallery upload, detection flow, and history features.</p>
+          
+          <div class="project-tags">
+            <span class="project-tag">Figma</span>
+            <span class="project-tag">Mobile App</span>
+            <span class="project-tag">UI Design</span>
+          </div>
+          
+          <div class="project-links">
+            <a href="https://www.figma.com/design/ETcCzYHA6p15bnke508oXP/HoleGuard?node-id=0-1&p=f&t=Wk5mKtSFMmWn1ww5-0" target="_blank" class="project-link">
+              <i class="fab fa-figma"></i> Figma
+            </a>
+            <a href="https://github.com/faisal968/E-Commerce-UI-Design" target="_blank" class="project-link">
+              <i class="fab fa-github"></i> GitHub
+            </a>
+          </div>
+        </div>
+      </div>
+      
+      <div class="project-card">
+        <div class="project-img">
+          <img src="e-commerce.jpg" alt="E-Commerce Project">
+        </div>
+        <div class="project-content">
+          <h3>E-Commerce App UI</h3>
+          <p>Shopping app with categories, product pages, and checkout UI designed for seamless shopping experience.</p>
+          
+          <div class="project-tags">
+            <span class="project-tag">Figma</span>
+            <span class="project-tag">E-commerce</span>
+            <span class="project-tag">UI Design</span>
+          </div>
+          
+          <div class="project-links">
+            <a href="https://www.figma.com/design/5niMTVdLKdGlXOx7XFeAKk/e-commerce?t=Ahv33xwyPwLXT9Tu-0" target="_blank" class="project-link">
+              <i class="fab fa-figma"></i> Figma
+            </a>
+            <a href="https://github.com/faisal968/E-Commerce-UI-Design" target="_blank" class="project-link">
+              <i class="fab fa-github"></i> GitHub
+            </a>
+          </div>
+        </div>
+      </div>
+      
+      <div class="project-card">
+        <div class="project-img">
+          <img src="Zomato.jpg" alt="Zomato Project">
+        </div>
+        <div class="project-content">
+          <h3>Zomato App UI</h3>
+          <p>Food ordering app UI with restaurant listing and order flow designed for intuitive user experience.</p>
+          
+          <div class="project-tags">
+            <span class="project-tag">Figma</span>
+            <span class="project-tag">Food Delivery</span>
+            <span class="project-tag">UI Design</span>
+          </div>
+          
+          <div class="project-links">
+            <a href="https://www.figma.com/design/RjUeihCgvvlrsyvHnFwP53/Zomato-APP?node-id=0-1&p=f&t=Ahv33xwyPwLXT9Tu-0" target="_blank" class="project-link">
+              <i class="fab fa-figma"></i> Figma
+            </a>
+            <a href="https://github.com/faisal968/Zomato-App-UI-Design" target="_blank" class="project-link">
+              <i class="fab fa-github"></i> GitHub
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-img">
+          <img src="Portfolio.png" alt="Zomato Project">
+        </div>
+        <div class="project-content">
+          <h3>Portfolio UI</h3>
+          
+          
+          <div class="project-tags">
+            <span class="project-tag">Figma</span>
+            <span class="project-tag">Portfolio</span>
+            <span class="project-tag">UI Design</span>
+          </div>
+          
+          <div class="project-links">
+            <a href="https://www.figma.com/design/tbRS5fkX45OF7nmYccT95g/Portfolio-Design--Community-?node-id=0-1&p=f&t=Abv2ujtT6hnjLDHy-0" target="_blank" class="project-link">
+              <i class="fab fa-figma"></i> Figma
+            </a>
+            
+          </div>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-img">
+          <img src="T mikes.png" alt="Zomato Project">
+        </div>
+        <div class="project-content">
+          <h3>T Mikes Beard Website UI</h3>
+          
+          
+          <div class="project-tags">
+            <span class="project-tag">Figma</span>
+            <span class="project-tag">Website UI</span>
+            <span class="project-tag">UI Design</span>
+          </div>
+          
+          <div class="project-links">
+            <a href="https://www.figma.com/design/WBsVLm0QQhQRIZR7HGGRZb/Untitled?node-id=0-1&p=f&t=ESL1KOFSQukqkQtK-0" target="_blank" class="project-link">
+              <i class="fab fa-figma"></i> Figma
+            </a>
+            
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Certificates Section -->
+  <section id="certificates" class="container">
+    <div class="section-header">
+      <h2>Certificates & Recognition</h2>
+      <p>My professional certifications and achievements</p>
+    </div>
+    
+    <div class="certificates-grid">
+      <div class="certificate-card">
+        <div class="certificate-icon">
+          <i class="fas fa-certificate"></i>
+        </div>
+        <div class="certificate-content">
+          <h3>Internship Certificate</h3>
+          <p>CodeAlpha UI/UX Design Internship</p>
+          <a href="c.jpg" download class="certificate-link">
+            <i class="fas fa-external-link-alt"></i> View Certificate
+          </a>
+        </div>
+      </div>
+      
+      <div class="certificate-card">
+        <div class="certificate-icon">
+          <i class="fas fa-award"></i>
+        </div>
+        <div class="certificate-content">
+          <h3>Letter of Recommendation</h3>
+          <p>From CodeAlpha for outstanding performance</p>
+          <a href="l.jpg" download class="certificate-link">
+            <i class="fas fa-external-link-alt"></i> View LOR
+          </a>
+        </div>
+      </div>
+      
+      <div class="certificate-card">
+        <div class="certificate-icon">
+          <i class="fas fa-file-alt"></i>
+        </div>
+        <div class="certificate-content">
+          <h3>Offer Letter</h3>
+          <p>UI/UX Design position at CodeAlpha</p>
+          <a href="offer letter pic.jpg" class="certificate-link">
+            <i class="fas fa-external-link-alt"></i> View Offer
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="container">
+    <div class="section-header">
+      <h2>Get In Touch</h2>
+      <p>Have a project in mind? Let's discuss how we can work together</p>
+    </div>
+    
+    <div class="contact-content">
+      <div class="contact-info">
+        <h3>Let's Create Something Amazing Together</h3>
+        <p>I'm always open to discussing new opportunities, creative projects, or potential collaborations. Feel free to reach out if you have any questions or just want to connect!</p>
+        
+        <div class="contact-details">
+          <div class="contact-item">
+            <div class="contact-icon">
+              <i class="fas fa-envelope"></i>
+            </div>
+            <div class="contact-text">
+              <h4>Email</h4>
+              <p>faisalqayyum968@gmail.com</p>
+            </div>
+          </div>
+          
+          <div class="contact-item">
+            <div class="contact-icon whatsapp">
+              <i class="fab fa-whatsapp"></i>
+            </div>
+            <div class="contact-text">
+              <h4>WhatsApp</h4>
+              <p>+92 345 6123596</p>
+            </div>
+          </div>
+          
+          <div class="contact-item">
+            <div class="contact-icon">
+              <i class="fas fa-map-marker-alt"></i>
+            </div>
+            <div class="contact-text">
+              <h4>Location</h4>
+              <p>Pakistan</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="whatsapp-section">
+        <h3>Quick Contact via WhatsApp</h3>
+        <p>Prefer to chat directly? Click the button below to start a conversation on WhatsApp.</p>
+        <a href="https://wa.me/923456123596" target="_blank" class="btn btn-whatsapp" style="margin-top: 16px;">
+          <i class="fab fa-whatsapp"></i> Message on WhatsApp
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-logo">Faisal Qayyum</div>
+        
+        <div class="footer-links">
+          <a href="#home">Home</a>
+          <a href="#about">About</a>
+          <a href="#projects">Projects</a>
+          <a href="#certificates">Certificates</a>
+          <a href="#contact">Contact</a>
+        </div>
+        
+        <div class="social-links">
+          <a href="https://www.linkedin.com/in/faisalqayyum596/" target="_blank">
+            <i class="fab fa-linkedin-in"></i>
+          </a>
+          <a href="https://github.com/faisal968" target="_blank">
+            <i class="fab fa-github"></i>
+          </a>
+          <a href="https://www.figma.com" target="_blank">
+            <i class="fab fa-figma"></i>
+          </a>
+          <a href="https://wa.me/923456123596" target="_blank" class="whatsapp">
+            <i class="fab fa-whatsapp"></i>
+          </a>
+          <a href="mailto:faisalqayyum968@gmail.com">
+            <i class="fas fa-envelope"></i>
+          </a>
+        </div>
+        
+        <div class="copyright">
+          © 2023 Faisal Qayyum. All Rights Reserved.
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu toggle
+    const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+    const navLinks = document.querySelector('.nav-links');
+    
+    mobileMenuBtn.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+    });
+    
+    // Smooth scrolling for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        
+        const targetId = this.getAttribute('href');
+        if(targetId === '#') return;
+        
+        const targetElement = document.querySelector(targetId);
+        if(targetElement) {
+          window.scrollTo({
+            top: targetElement.offsetTop - 80,
+            behavior: 'smooth'
+          });
+          
+          // Close mobile menu if open
+          navLinks.classList.remove('active');
+        }
+      });
+    });
+    
+    // Add active class to navigation based on scroll position
+    window.addEventListener('scroll', () => {
+      const sections = document.querySelectorAll('section');
+      const navLinks = document.querySelectorAll('.nav-links a');
+      
+      let current = '';
+      
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop;
+        const sectionHeight = section.clientHeight;
+        
+        if(pageYOffset >= sectionTop - 100) {
+          current = section.getAttribute('id');
+        }
+      });
+      
+      navLinks.forEach(link => {
+        link.classList.remove('active');
+        if(link.getAttribute('href') === `#${current}`) {
+          link.classList.add('active');
+        }
+      });
+    });
+  </script>
+</body>
+</html>
